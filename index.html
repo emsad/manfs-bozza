@@ -383,8 +383,8 @@ h2 em{font-style:italic;color:var(--steel)}
 
 
 /* CTA su fondi scuri: oro metallico animato */
-.hero .btn,.mission .btn,.network .btn,.lead-sec .btn,.young .btn,.connect .nl button,.hd-cta{background-image:linear-gradient(100deg,#C9A93C 0%,#F6E7A6 22%,#DDC351 42%,#B8992F 62%,#F1DC8A 82%,#C9A93C 100%);background-size:200% 100%;background-repeat:repeat-x;animation:sheen 6s linear infinite;border-color:#E9D27A;color:var(--navy)}
-.hero .btn:hover,.mission .btn:hover,.network .btn:hover,.lead-sec .btn:hover,.young .btn:hover,.connect .nl button:hover,.hd-cta:hover{animation-duration:2.5s;color:var(--navy);box-shadow:0 12px 34px -12px rgba(241,220,138,.7)}
+.hero .btn,.mission .btn,.network .btn,.lead-sec .btn,.young .btn,.connect .nl button,footer .nl button,.connect .cf .btn,.hd-cta{background-image:linear-gradient(100deg,#C9A93C 0%,#F6E7A6 22%,#DDC351 42%,#B8992F 62%,#F1DC8A 82%,#C9A93C 100%);background-size:200% 100%;background-repeat:repeat-x;animation:sheen 6s linear infinite;border-color:#E9D27A;color:var(--navy)}
+.hero .btn:hover,.mission .btn:hover,.network .btn:hover,.lead-sec .btn:hover,.young .btn:hover,.connect .nl button:hover,footer .nl button:hover,.connect .cf .btn:hover,.hd-cta:hover{animation-duration:2.5s;color:var(--navy);box-shadow:0 12px 34px -12px rgba(241,220,138,.7)}
 
 
 /* Nota voto + tessere news essenziali + avviso pagine in arrivo */
@@ -631,6 +631,20 @@ body.menu-open{overflow:hidden}
 .connect canvas{top:auto;bottom:0;height:300px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 35%);mask-image:linear-gradient(180deg,transparent,#000 35%)}
 .connect .inner{margin-bottom:220px}
 @media (max-width:700px){.connect canvas{height:240px}.connect .inner{margin-bottom:170px}}
+
+/* v19 newsletter nel footer */
+.connect .contacts.one{margin-top:8px;border-top:0;padding-top:0}
+.connect .contacts.one>.k{margin-bottom:28px}
+footer .nlbar{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center;padding-bottom:48px;margin-bottom:56px;border-bottom:1px solid #FFFFFF1A}
+footer .nlbar h3{font-family:var(--f-title);font-weight:400;font-size:clamp(1.7rem,2.6vw,2.2rem);color:var(--white);margin:0 0 8px}
+footer .nlbar h3 em{color:var(--gold)}
+footer .nlbar p{margin:0;font-size:.98rem;max-width:52ch}
+footer .nl-side{display:flex;flex-direction:column;gap:10px;width:min(480px,100%)}
+footer .nl{width:100%;margin:0}
+@media (max-width:900px){footer .nlbar{grid-template-columns:1fr;gap:24px}footer .nl-side{width:100%}}
+@media (max-width:700px){footer .nlbar{text-align:center;justify-items:center}footer .nlbar p{margin-inline:auto}footer .nl{flex-direction:column;border:0;gap:10px}footer .nl input{border:1px solid #DDC35180;text-align:center}footer .nl button{width:100%;justify-content:center}}
+footer .nl,footer .nl input,footer .nl button,footer .nl-side{box-sizing:border-box;max-width:100%}
+@media (max-width:700px){footer .nl input{width:100%}}
 </style>
 </head>
 <body>
@@ -865,23 +879,15 @@ body.menu-open{overflow:hidden}
   </div>
 </section>
 
-<!-- 1.11 STAY CONNECTED -->
-<section class="connect pad" id="newsletter" aria-labelledby="h-connect">
+<!-- 1.11 CONTACT US -->
+<section class="connect pad" id="contact-us" aria-labelledby="h-connect">
   <canvas id="connectWaves" aria-hidden="true"></canvas>
   <div class="grain" aria-hidden="true"></div>
   <div class="wrap inner rv">
-    <span class="eyebrow">Newsletter</span>
-    <h2 id="h-connect">Stay <em>Connected</em></h2>
-    <p>Receive scientific news, event announcements and Network updates directly from the Secretariat.</p>
-    <form class="nl" id="nl" novalidate>
-      <label for="nl-email" class="sr" style="position:absolute;left:-9999px">Email address</label>
-      <input id="nl-email" type="email" placeholder="Email address" autocomplete="email" required>
-      <button class="btn" type="submit">Subscribe</button>
-    </form>
-    <div class="nl-msg" id="nl-msg" role="status"></div>
-    <div class="contacts one" id="contact">
+    <span class="eyebrow">Contact Us</span>
+    <h2 id="h-connect">Write <em>to Us</em></h2>
+    <div class="contacts one">
       <span class="k">Secretariat <i>|</i> General and Institutional Inquiries <i>|</i> Partnership and Sponsorship</span>
-      <h3 class="cf-title">Write <em>to Us</em></h3>
       <form class="cf" id="cf" novalidate>
         <div class="f"><input id="cf-first" name="first_name" type="text" autocomplete="given-name" placeholder=" " required><label for="cf-first">First Name *</label></div>
         <div class="f"><input id="cf-last" name="last_name" type="text" autocomplete="family-name" placeholder=" " required><label for="cf-last">Last Name *</label></div>
@@ -903,6 +909,21 @@ body.menu-open{overflow:hidden}
 <!-- 1.12 FOOTER -->
 <footer>
   <div class="wrap">
+    <div class="nlbar" id="newsletter">
+      <div class="nl-txt">
+        <h4>Newsletter</h4>
+        <h3>Stay <em>Connected</em></h3>
+        <p>Receive scientific news, event announcements and Network updates directly from the Secretariat.</p>
+      </div>
+      <div class="nl-side">
+        <form class="nl" id="nl" novalidate>
+          <label for="nl-email" style="position:absolute;left:-9999px">Email address</label>
+          <input id="nl-email" type="email" placeholder="Email address" autocomplete="email" required>
+          <button class="btn" type="submit">Subscribe</button>
+        </form>
+        <div class="nl-msg" id="nl-msg" role="status"></div>
+      </div>
+    </div>
     <div class="top">
       <img src="assets/logo.png" alt="MANFS seal">
       <div class="cols">
