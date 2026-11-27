@@ -625,6 +625,12 @@ body.menu-open{overflow:hidden}
 .contacts.one .chk a{font:inherit!important;font-size:inherit!important;letter-spacing:0!important;text-transform:none!important;border-bottom:1px solid #DDC35166;padding:0}
 .cf input:not([type=checkbox]){padding-top:32px}
 .cf label:not(.chk){top:32px}
+
+/* v18 onde solo sotto il form */
+.connect{position:relative}
+.connect canvas{top:auto;bottom:0;height:300px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 35%);mask-image:linear-gradient(180deg,transparent,#000 35%)}
+.connect .inner{margin-bottom:220px}
+@media (max-width:700px){.connect canvas{height:240px}.connect .inner{margin-bottom:170px}}
 </style>
 </head>
 <body>
@@ -991,7 +997,7 @@ function waves(cv,{lines=14,base=.5,amp=10,gold=4,speed=.006,spread=12}){
   if(!reduce)loop();
 }
 waves(document.getElementById('heroWaves'),{lines:12,base:.66,amp:10,gold:4,spread:10});
-waves(document.getElementById('connectWaves'),{lines:10,base:.55,amp:16,gold:3,speed:.004,spread:16});
+waves(document.getElementById('connectWaves'),{lines:10,base:.3,amp:16,gold:3,speed:.004,spread:16});
 
 /* Orbite (Young Scientists): ogni anello ruota a velocita diversa, etichette sempre dritte */
 (function(){
