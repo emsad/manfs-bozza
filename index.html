@@ -575,6 +575,14 @@ body.menu-open{overflow:hidden}
   .cards .card:nth-child(2){border-top-color:var(--steel)}.cards .card:nth-child(3){border-top-color:var(--gold)}
   .rings{width:100%;max-width:420px;margin:0 auto}
 }
+
+/* v16 contatto unico */
+.contacts.one{display:flex;flex-direction:column;align-items:center;gap:12px;padding:32px 0 0;text-align:center}
+.contacts.one .k{margin:0;line-height:2}
+.contacts.one .k i{font-style:normal;color:var(--gold);padding:0 .6em}
+.contacts.one a{font-family:var(--f-title);font-size:1.5rem;color:var(--white);text-decoration:none;border-bottom:1px solid #DDC35166;padding-bottom:2px;transition:border-color .3s,color .3s;overflow-wrap:anywhere}
+.contacts.one a:hover{color:var(--gold);border-color:var(--gold)}
+@media (max-width:700px){.contacts.one .k i{display:block;height:0;overflow:hidden}.contacts.one a{font-size:1.15rem}}
 </style>
 </head>
 <body>
@@ -665,7 +673,7 @@ body.menu-open{overflow:hidden}
   <div class="wrap">
     <div class="grid rv">
       <div class="cell">
-        <span class="eyebrow">Our Mission and Vision</span>
+        <span class="eyebrow">Our Mission</span>
         <h2 id="h-mission">A Mediterranean <em>scientific</em> academic community</h2>
         <p>MANFS coordinates research, shares validated methods, guidelines and protocols, and connects forensic professionals across nations. It works for excellence, integrity and international cooperation, and contributes to justice, human rights and public welfare through scientific knowledge.</p>
         <p style="margin-top:32px"><a class="btn btn-gold" href="about.html#mission-vision" data-soon>Read More <span class="arr">→</span></a></p>
@@ -823,10 +831,9 @@ body.menu-open{overflow:hidden}
       <button class="btn" type="submit">Subscribe</button>
     </form>
     <div class="nl-msg" id="nl-msg" role="status"></div>
-    <div class="contacts">
-      <div><span class="k">Secretariat</span><span>[email to be supplied]</span></div>
-      <div><span class="k">General and institutional inquiries</span><span>[email to be supplied]</span></div>
-      <div><span class="k">Partnership and sponsorship</span><span>[email to be supplied]</span></div>
+    <div class="contacts one">
+      <span class="k">Secretariat <i>|</i> General and Institutional Inquiries <i>|</i> Partnership and Sponsorship</span>
+      <a href="mailto:manfscommunication@gmail.com">manfscommunication@gmail.com</a>
     </div>
   </div>
 </section>
