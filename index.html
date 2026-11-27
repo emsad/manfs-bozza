@@ -565,6 +565,16 @@ body.menu-open{overflow:hidden}
   .mission .btn,.groups .cta .btn{width:100%;justify-content:center}
   .mission p:has(> .btn){width:100%}
 }
+
+/* v15 */
+.seal-wrap .orbit svg{display:block;width:100%;height:100%;overflow:visible}
+.seal-wrap .orbit text{letter-spacing:0;dominant-baseline:auto}
+@media (max-width:700px){
+  .cards{display:grid;grid-template-columns:1fr;gap:14px;border:0!important}
+  .cards .card{border:1px solid var(--line);border-top:2px solid var(--navy);background:var(--white);padding:32px 26px 30px}
+  .cards .card:nth-child(2){border-top-color:var(--steel)}.cards .card:nth-child(3){border-top-color:var(--gold)}
+  .rings{width:100%;max-width:420px;margin:0 auto}
+}
 </style>
 </head>
 <body>
@@ -615,7 +625,7 @@ body.menu-open{overflow:hidden}
   <div class="pp" aria-hidden="true"></div>
   <div class="wrap inner">
     <div class="seal-wrap seq" id="sealWrap" style="--d:2s">
-      <svg class="orbit" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="orb" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs><text><textPath href="#orb" textLength="548" lengthAdjust="spacing">Scientia ✦ Veritas ✦ Humanitas ✦ Iustitia ✦ Integritas ✦ Dignitas ✦</textPath></text></svg>
+      <div class="orbit" aria-hidden="true"><svg viewBox="0 0 200 200"><g id="orbG" data-text="Scientia ✦ Veritas ✦ Humanitas ✦ Iustitia ✦ Integritas ✦ Dignitas ✦ "></g></svg></div>
       <img class="seal" src="assets/logo.png" alt="Seal of the Mediterranean Academy and Network of Forensic Sciences">
     </div>
     <div class="latin seq" style="--d:2.2s">Scientia in Servitio Veritatis et Humanitatis</div>
@@ -705,12 +715,11 @@ body.menu-open{overflow:hidden}
       </div>
       <p>Our Working Groups bring together scholars and practitioners on the questions that shape the future of the discipline.</p>
     </div>
-    <div class="cards snap rv" data-snap>
+    <div class="cards rv">
       <article class="card"><span class="rn">I</span><h3>Identification</h3><p>Rigorous, validated approaches to forensic identification.</p><span class="more">Working Group <span>→</span></span></article>
       <article class="card"><span class="rn">II</span><h3>Ethics</h3><p>Ethical standards, scientific integrity and professional responsibility.</p><span class="more">Working Group <span>→</span></span></article>
       <article class="card"><span class="rn">III</span><h3>Accreditation</h3><p>Quality, competence and transparency in forensic practice.</p><span class="more">Working Group <span>→</span></span></article>
     </div>
-    <div class="snap-hint" aria-hidden="true"><i></i>Swipe<span class="snap-dots"></span></div>
     <div class="cta"><a class="btn btn-navy" href="scientific-activities.html#working-groups" data-soon>Discover How to Participate <span class="arr">→</span></a></div>
   </div>
 </section>
@@ -994,6 +1003,13 @@ setTimeout(()=>document.getElementById('h-hero').classList.add('done'),reduce?0:
 /* Newsletter (demo) */
 document.getElementById('nl').addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('nl-email').value.trim();
   document.getElementById('nl-msg').textContent=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)?'Thank you. Subscriptions will open with the launch of the website.':'Please enter a valid email address.'});
+
+/* Testo orbitale: lettere posizionate una a una, centrate al millimetro */
+(function(){const g=document.getElementById('orbG');if(!g)return;const build=()=>{g.innerHTML='';const NS='http://www.w3.org/2000/svg';const t=g.dataset.text.toUpperCase();const R=88,sp=3.9;
+ const chars=[...t];const ws=chars.map(c=>{const e=document.createElementNS(NS,'text');e.textContent=c===' '?'\u00A0':c;g.appendChild(e);const w=e.getComputedTextLength()||4;g.removeChild(e);return w+sp});
+ const tot=ws.reduce((a,b)=>a+b,0);let acc=0;
+ chars.forEach((c,i)=>{const a=(acc+ws[i]/2)/tot*360;acc+=ws[i];if(c===' ')return;const e=document.createElementNS(NS,'text');e.textContent=c;e.setAttribute('x',100);e.setAttribute('y',100-R);e.setAttribute('text-anchor','middle');e.setAttribute('transform','rotate('+a.toFixed(2)+' 100 100)');g.appendChild(e)})};build();if(document.fonts)document.fonts.ready.then(build);
+})();
 </script>
 </body>
 </html>
