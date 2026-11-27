@@ -583,6 +583,48 @@ body.menu-open{overflow:hidden}
 .contacts.one a{font-family:var(--f-title);font-size:1.5rem;color:var(--white);text-decoration:none;border-bottom:1px solid #DDC35166;padding-bottom:2px;transition:border-color .3s,color .3s;overflow-wrap:anywhere}
 .contacts.one a:hover{color:var(--gold);border-color:var(--gold)}
 @media (max-width:700px){.contacts.one .k i{display:block;height:0;overflow:hidden}.contacts.one a{font-size:1.15rem}}
+
+/* v17 form contatti */
+.contacts.one{gap:10px;padding-top:44px}
+.cf-title{font-family:var(--f-title);font-weight:400;font-size:clamp(1.9rem,3vw,2.5rem);color:var(--white);margin:6px 0 18px}
+.cf-title em{color:var(--gold)}
+.cf{display:grid;grid-template-columns:1fr 1fr;gap:34px 44px;width:min(880px,100%);text-align:left}
+.cf .full{grid-column:1/-1}
+.cf .f{position:relative}
+.cf input:not([type=checkbox]),.cf textarea{width:100%;background:transparent;border:0;border-bottom:1px solid #FFFFFF40;color:var(--white);font-family:var(--f-body);font-size:1.08rem;padding:26px 0 10px;border-radius:0;outline:0;transition:border-color .35s;resize:vertical}
+.cf textarea{min-height:150px;border:1px solid #FFFFFF40;padding:30px 18px 14px;margin-top:4px}
+.cf label:not(.chk){position:absolute;left:0;top:26px;font-family:var(--f-sub);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:#A9BED2;pointer-events:none;transition:top .3s,font-size .3s,color .3s}
+.cf .f.full label{left:18px;top:30px}
+.cf input:focus,.cf textarea:focus{border-color:var(--gold)}
+.cf input:focus+label,.cf input:not(:placeholder-shown)+label,.cf textarea:focus+label,.cf textarea:not(:placeholder-shown)+label{top:2px;font-size:.56rem;color:var(--gold)}
+.cf .f.full textarea:focus+label,.cf .f.full textarea:not(:placeholder-shown)+label{top:12px}
+.cf .f.err input,.cf .f.err textarea{border-color:#E8857A}
+.cf .f.err label{color:#E8857A}
+.cf-foot{display:flex;align-items:center;justify-content:space-between;gap:32px}
+.chk{display:flex;align-items:flex-start;gap:12px;font-size:.88rem;line-height:1.5;color:var(--text-on-dark);cursor:pointer;max-width:520px}
+.chk input{appearance:none;-webkit-appearance:none;flex:0 0 18px;width:18px;height:18px;margin-top:3px;border:1px solid #DDC351AA;background:transparent;cursor:pointer;display:grid;place-items:center}
+.chk input:checked{background:var(--gold)}
+.chk input:checked::after{content:"";width:5px;height:9px;border:solid var(--navy);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.chk.err input{border-color:#E8857A}
+.chk a{color:var(--gold)}
+.cf-foot .btn{flex-shrink:0}
+.cf-msg{font-family:var(--f-sub);font-size:.72rem;letter-spacing:.12em;color:var(--gold);min-height:1.2em;text-align:center}
+.cf-msg.bad{color:#E8857A}
+@media (max-width:700px){
+  .cf{grid-template-columns:1fr;gap:26px}
+  .cf-foot{flex-direction:column;align-items:stretch;gap:24px}
+  .cf-foot .btn{width:100%;justify-content:center}
+}
+
+.contacts.one .cf div{padding:0;border:0;min-width:0}
+.contacts.one .cf span:not(.arr){font-family:var(--f-body);font-size:inherit}
+.contacts.one .chk a{font-family:inherit}
+.cf .f.err input,.cf .f.err textarea{border-color:#E8857A!important}
+.cf .f.err label,.cf .f.err input+label,.cf .f.err textarea+label{color:#E8857A!important}
+.chk.err input{border-color:#E8857A!important}
+.contacts.one .chk a{font:inherit!important;font-size:inherit!important;letter-spacing:0!important;text-transform:none!important;border-bottom:1px solid #DDC35166;padding:0}
+.cf input:not([type=checkbox]){padding-top:32px}
+.cf label:not(.chk){top:32px}
 </style>
 </head>
 <body>
@@ -831,9 +873,21 @@ body.menu-open{overflow:hidden}
       <button class="btn" type="submit">Subscribe</button>
     </form>
     <div class="nl-msg" id="nl-msg" role="status"></div>
-    <div class="contacts one">
+    <div class="contacts one" id="contact">
       <span class="k">Secretariat <i>|</i> General and Institutional Inquiries <i>|</i> Partnership and Sponsorship</span>
-      <a href="mailto:manfscommunication@gmail.com">manfscommunication@gmail.com</a>
+      <h3 class="cf-title">Write <em>to Us</em></h3>
+      <form class="cf" id="cf" novalidate>
+        <div class="f"><input id="cf-first" name="first_name" type="text" autocomplete="given-name" placeholder=" " required><label for="cf-first">First Name *</label></div>
+        <div class="f"><input id="cf-last" name="last_name" type="text" autocomplete="family-name" placeholder=" " required><label for="cf-last">Last Name *</label></div>
+        <div class="f"><input id="cf-email" name="email" type="email" autocomplete="email" placeholder=" " required><label for="cf-email">Email *</label></div>
+        <div class="f"><input id="cf-phone" name="phone" type="tel" autocomplete="tel" placeholder=" "><label for="cf-phone">Phone Number</label></div>
+        <div class="f full"><textarea id="cf-msg" name="message" rows="5" placeholder=" " required></textarea><label for="cf-msg">Message *</label></div>
+        <div class="full cf-foot">
+          <label class="chk"><input type="checkbox" id="cf-privacy" required><span>I have read the <a href="#" data-soon="iubenda">Privacy Policy</a> and consent to the processing of my personal&nbsp;data.&nbsp;*</span></label>
+          <button class="btn" type="submit">Send Message <span class="arr">→</span></button>
+        </div>
+        <div class="full cf-msg" id="cf-out" role="status"></div>
+      </form>
     </div>
   </div>
 </section>
@@ -1016,6 +1070,14 @@ document.getElementById('nl').addEventListener('submit',e=>{e.preventDefault();c
  const chars=[...t];const ws=chars.map(c=>{const e=document.createElementNS(NS,'text');e.textContent=c===' '?'\u00A0':c;g.appendChild(e);const w=e.getComputedTextLength()||4;g.removeChild(e);return w+sp});
  const tot=ws.reduce((a,b)=>a+b,0);let acc=0;
  chars.forEach((c,i)=>{const a=(acc+ws[i]/2)/tot*360;acc+=ws[i];if(c===' ')return;const e=document.createElementNS(NS,'text');e.textContent=c;e.setAttribute('x',100);e.setAttribute('y',100-R);e.setAttribute('text-anchor','middle');e.setAttribute('transform','rotate('+a.toFixed(2)+' 100 100)');g.appendChild(e)})};build();if(document.fonts)document.fonts.ready.then(build);
+})();
+
+/* Form contatti */
+(function(){const f=document.getElementById('cf');if(!f)return;const out=document.getElementById('cf-out');
+ f.addEventListener('submit',e=>{e.preventDefault();let ok=true;
+  f.querySelectorAll('[required]').forEach(el=>{const bad=el.type==='checkbox'?!el.checked:el.type==='email'?!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value.trim()):!el.value.trim();el.closest('.f,.chk').classList.toggle('err',bad);if(bad)ok=false});
+  out.textContent=ok?'Thank you. Your message is ready: the form will be activated with the launch of the website.':'Please complete the required fields.';out.classList.toggle('bad',!ok)});
+ f.addEventListener('input',e=>{const w=e.target.closest('.f,.chk');if(w)w.classList.remove('err')});
 })();
 </script>
 </body>
